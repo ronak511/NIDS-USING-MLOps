@@ -3,6 +3,8 @@ from __future__ import annotations
 import json, logging, os, time
 from pathlib import Path
 from typing import Dict, Annotated
+from fastapi.middleware.cors 
+import CORSMiddleware
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
@@ -48,9 +50,19 @@ PREDICTION_ERRORS = Counter("nids_prediction_errors_total", "Rejected or failed 
 PREDICTION_LATENCY = Histogram("nids_prediction_latency_seconds", "NIDS prediction latency")
 
 app = FastAPI(
-    title="Team 10 — Network Intrusion Detection API",
+    title="Network Intrusion Detection API",
     description="CICIDS-style binary classifier: 0 = BENIGN, 1 = ATTACK.",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://ronak511.github.io"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"]
 )
 
 def user_tips(features: Dict[str, float], label: str):
