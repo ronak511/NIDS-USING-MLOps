@@ -3,8 +3,7 @@ from __future__ import annotations
 import json, logging, os, time
 from pathlib import Path
 from typing import Dict, Annotated
-from fastapi.middleware.cors 
-import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
